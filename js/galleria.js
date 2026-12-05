@@ -1,13 +1,10 @@
-/* La Locanda di Vinadio — galleria auto-caricata da assets/img/galleria/
-   Basta caricare foto con nome 01.jpg, 02.jpg ... fino a 12.jpg:
-   compaiono automaticamente sul sito, senza toccare il codice. */
+/* La Locanda di Vinadio — galleria sincronizzata dal NAS. */
 (function () {
   'use strict';
 
   var grid = document.querySelector('[data-galleria]');
   if (!grid) return;
 
-  var MAX = 12;
   var base = grid.getAttribute('data-galleria') || 'assets/img/galleria/';
 
   function loadImage(src) {
@@ -19,11 +16,10 @@
     });
   }
 
-  var loads = [];
-  for (var i = 1; i <= MAX; i++) {
-    var n = (i < 10 ? '0' : '') + i;
-    loads.push(loadImage(base + n + '.jpg'));
-  }
+  // NAS-GALLERY-BEGIN
+  var galleryFiles = [];
+  var loads = galleryFiles.map(function (name) { return loadImage(base + name); });
+  // NAS-GALLERY-END
 
   Promise.all(loads).then(function (results) {
     var found = results.filter(Boolean);
